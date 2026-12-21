@@ -38,6 +38,16 @@ python replay.py --rate 731250 --gamma 5 --stat median
 
 Predictions use archived reference timings and ECF2 frame sizes. The 17 starting profiles belong to group B. The separate comparator measurements, device latency and energy are outside this replay. Fold 9 was used for selection and evaluation. No independent test performance is claimed.
 
+## Check the numerical comparisons
+
+[Supplementary Data S1](supplementary/S1/) contains 15 aggregate tables, including comparator results and run-level Raspberry Pi measurements. From the repository root, run the following command with Python 3.9 or later. No additional packages are needed.
+
+~~~bash
+python supplementary/S1/verify_results.py
+~~~
+
+At 1 Mbit/s, energy per successful request fell by 54.95% for B relative to D. In a separate 300 s replay using the same split and codec for both models, total Pi input energy fell by 3.25%. The script checks the summaries. It cannot repeat device measurements or infer monitor battery life.
+
 ## Run the models
 
 With GNU Make, run `make check` after installation to run replay, unit tests and synthetic inference together. The repository includes only three model checkpoints, approximately 7 MiB in total. The CPU example uses a synthetic input to check whole-model versus split logits and byte-exact ECF2 transport. It produces no diagnostic score.
