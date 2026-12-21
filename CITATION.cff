@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the version of this software used in your experiments and cite PTB-XL separately."
+title: "ECG-PruneSplit: Feedback-guided pruning and partitioning for edge-cloud ECG inference"
+type: software
+authors:
+  - name: "fs-boop"
+repository-code: "https://github.com/fs-boop/ECG-PruneSplit"
+version: "1.0.0"

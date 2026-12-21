@@ -1,0 +1,274 @@
+{
+  "device": "cpu",
+  "batch_size": 1,
+  "dtype": "torch.float32",
+  "threads": 4,
+  "warmup": 10,
+  "repeats": 50,
+  "input_elements": 60000,
+  "input_bytes": 240000,
+  "stages": [
+    {
+      "index": 0,
+      "name": "Stem",
+      "time_ms": 0.310158,
+      "cumulative_ms": 0.310158,
+      "shape": [
+        1,
+        28,
+        2500
+      ],
+      "elements": 70000,
+      "bytes": 280000
+    },
+    {
+      "index": 1,
+      "name": "Pool",
+      "time_ms": 0.048202,
+      "cumulative_ms": 0.35836,
+      "shape": [
+        1,
+        28,
+        1250
+      ],
+      "elements": 35000,
+      "bytes": 140000
+    },
+    {
+      "index": 2,
+      "name": "Block01",
+      "time_ms": 0.730907,
+      "cumulative_ms": 1.089267,
+      "shape": [
+        1,
+        25,
+        1250
+      ],
+      "elements": 31250,
+      "bytes": 125000
+    },
+    {
+      "index": 3,
+      "name": "Block02",
+      "time_ms": 0.6314925,
+      "cumulative_ms": 1.7207595,
+      "shape": [
+        1,
+        23,
+        1250
+      ],
+      "elements": 28750,
+      "bytes": 115000
+    },
+    {
+      "index": 4,
+      "name": "Block03",
+      "time_ms": 0.6248,
+      "cumulative_ms": 2.3455595000000002,
+      "shape": [
+        1,
+        23,
+        1250
+      ],
+      "elements": 28750,
+      "bytes": 115000
+    },
+    {
+      "index": 5,
+      "name": "Block04",
+      "time_ms": 0.6344585,
+      "cumulative_ms": 2.9800180000000003,
+      "shape": [
+        1,
+        32,
+        625
+      ],
+      "elements": 20000,
+      "bytes": 80000
+    },
+    {
+      "index": 6,
+      "name": "Block05",
+      "time_ms": 0.5285495,
+      "cumulative_ms": 3.5085675000000003,
+      "shape": [
+        1,
+        31,
+        625
+      ],
+      "elements": 19375,
+      "bytes": 77500
+    },
+    {
+      "index": 7,
+      "name": "Block06",
+      "time_ms": 0.5381469999999999,
+      "cumulative_ms": 4.0467145,
+      "shape": [
+        1,
+        35,
+        625
+      ],
+      "elements": 21875,
+      "bytes": 87500
+    },
+    {
+      "index": 8,
+      "name": "Block07",
+      "time_ms": 0.6266894999999999,
+      "cumulative_ms": 4.673404,
+      "shape": [
+        1,
+        41,
+        625
+      ],
+      "elements": 25625,
+      "bytes": 102500
+    },
+    {
+      "index": 9,
+      "name": "Block08",
+      "time_ms": 0.7097655,
+      "cumulative_ms": 5.383169499999999,
+      "shape": [
+        1,
+        51,
+        313
+      ],
+      "elements": 15963,
+      "bytes": 63852
+    },
+    {
+      "index": 10,
+      "name": "Block09",
+      "time_ms": 0.410395,
+      "cumulative_ms": 5.7935645,
+      "shape": [
+        1,
+        37,
+        313
+      ],
+      "elements": 11581,
+      "bytes": 46324
+    },
+    {
+      "index": 11,
+      "name": "Block10",
+      "time_ms": 0.37221550000000003,
+      "cumulative_ms": 6.16578,
+      "shape": [
+        1,
+        27,
+        313
+      ],
+      "elements": 8451,
+      "bytes": 33804
+    },
+    {
+      "index": 12,
+      "name": "Block11",
+      "time_ms": 0.3231795,
+      "cumulative_ms": 6.4889595,
+      "shape": [
+        1,
+        27,
+        313
+      ],
+      "elements": 8451,
+      "bytes": 33804
+    },
+    {
+      "index": 13,
+      "name": "Block12",
+      "time_ms": 0.2900075,
+      "cumulative_ms": 6.778967,
+      "shape": [
+        1,
+        26,
+        313
+      ],
+      "elements": 8138,
+      "bytes": 32552
+    },
+    {
+      "index": 14,
+      "name": "Block13",
+      "time_ms": 0.2891635,
+      "cumulative_ms": 7.0681305,
+      "shape": [
+        1,
+        33,
+        313
+      ],
+      "elements": 10329,
+      "bytes": 41316
+    },
+    {
+      "index": 15,
+      "name": "Block14",
+      "time_ms": 0.5078750000000001,
+      "cumulative_ms": 7.5760055,
+      "shape": [
+        1,
+        83,
+        157
+      ],
+      "elements": 13031,
+      "bytes": 52124
+    },
+    {
+      "index": 16,
+      "name": "Block15",
+      "time_ms": 0.4541685,
+      "cumulative_ms": 8.030174,
+      "shape": [
+        1,
+        81,
+        157
+      ],
+      "elements": 12717,
+      "bytes": 50868
+    },
+    {
+      "index": 17,
+      "name": "Block16",
+      "time_ms": 0.4192755,
+      "cumulative_ms": 8.4494495,
+      "shape": [
+        1,
+        92,
+        157
+      ],
+      "elements": 14444,
+      "bytes": 57776
+    },
+    {
+      "index": 18,
+      "name": "GAP",
+      "time_ms": 0.043552,
+      "cumulative_ms": 8.4930015,
+      "shape": [
+        1,
+        92,
+        1
+      ],
+      "elements": 92,
+      "bytes": 368
+    },
+    {
+      "index": 19,
+      "name": "FC",
+      "time_ms": 0.1005045,
+      "cumulative_ms": 8.593506,
+      "shape": [
+        1,
+        4
+      ],
+      "elements": 4,
+      "bytes": 16
+    }
+  ],
+  "total_ms": 8.7156615,
+  "stage_sum_ms": 8.593506,
+  "parameters": 620336
+}
