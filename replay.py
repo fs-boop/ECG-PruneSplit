@@ -6,7 +6,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from ecg.feedback_rules import ACCURACY_MIN_FRACTION, MACRO_RECALL_MIN
+from ecg.feedback_rules import deployment_eligible
 
 REFERENCE = Path(__file__).resolve().parent / "reference"
 STATS = ("median", "mean", "p95")
@@ -43,10 +43,7 @@ def pick(items, stat):
 def select(rows, rate, gamma, stat):
     groups = defaultdict(list)
     for row in rows:
-        if (
-            ACCURACY_MIN_FRACTION < float(row["accuracy"]) <= 1
-            and MACRO_RECALL_MIN <= float(row["macro_recall"]) <= 1
-        ):
+        if deployment_eligible(float(row["accuracy"]), float(row["macro_recall"])):
             groups[row["cut"]].append((score(row, rate, gamma, stat), row))
     if not groups:
         raise ValueError("No candidate passes both validation thresholds")
@@ -59,14 +56,14 @@ def select(rows, rate, gamma, stat):
 
 
 def verify(rows):
-    from ecg.audit import verify_feedback
+    from ecg.audit import verify_feedback, verify_screens
 
-    verify_feedback(
-        rows, read_rows(REFERENCE / "attempts.csv"), read_rows(REFERENCE / "branches.csv")
-    )
+    attempts = read_rows(REFERENCE / "attempts.csv")
+    verify_feedback(rows, attempts, read_rows(REFERENCE / "branches.csv"))
     cases = read_rows(REFERENCE / "expected.csv")
     if len(cases) != 27 or len(rows) != 243 or len({r["model_id"] for r in rows}) != 243:
         raise ValueError("Incomplete reference tables")
+    verify_screens(rows, attempts)
     for case in cases:
         (ms, row), winners = select(rows, float(case["rate"]), float(case["gamma"]), case["stat"])
         if (

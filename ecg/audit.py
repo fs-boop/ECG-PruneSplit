@@ -1,7 +1,36 @@
 """Reconstruct each feedback decision from archived costs and validation scores."""
 
 import math
-from .feedback_rules import fallback_budgets, feasible, stop_state, updated_small_gain_count
+from .feedback_rules import (
+    deployment_eligible, fallback_budgets, feasible, stop_state, updated_small_gain_count,
+)
+
+
+def verify_screens(rows, attempts):
+    """Audit this frozen archive only. New runs may yield different candidate sets."""
+    by_id = {r["model_id"]: r for r in rows}
+    eligible = set()
+    generation_metrics = set()
+    for key, row in by_id.items():
+        acc, recall = float(row["accuracy"]), float(row["macro_recall"])
+        if deployment_eligible(acc, recall):
+            eligible.add(key)
+        if feasible(acc * 100, recall)[0]:
+            generation_metrics.add(key)
+    if len(eligible) != 236 or eligible != generation_metrics:
+        raise ValueError("Generation and deployment screens disagree on the reference archive")
+    for step in attempts:
+        key = step["attempt_id"]
+        row = by_id[key]
+        audit_pass = (
+            float(row["accuracy"]) > 0.90
+            and float(row["macro_recall"]) >= 0.82
+            and float(step["t_gen_after_ms"]) < float(step["t_gen_before_ms"])
+        )
+        if audit_pass != (step["accepted"] == "True"):
+            raise ValueError(f"Retrospective screen differs from the recorded decision at {key}")
+    print(f"Deployment: {len(eligible)}/{len(rows)} eligible (accuracy >= 90%, macro recall >= 82%).")
+    print(f"Retrospective audit: {len(attempts)} decisions agree with the strict 90% screen.")
 
 
 def verify_feedback(rows, attempts, branches):

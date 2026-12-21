@@ -4,6 +4,16 @@ Feedback-guided channel pruning and split selection for edge–cloud ECG inferen
 
 [中文说明](README.zh-CN.md) · [Protocol and evidence](PROTOCOL.md) · [Citation](CITATION.cff)
 
+## What can be reproduced?
+
+| Question | Entry point | Evidence |
+|---|---|---|
+| Which channels can be removed together, and at what cost? | [Scoring](ecg/importance.py) and [allocation](ecg/allocation.py) | Class-aware Taylor scores, residual dependencies and predicted time saved per removal |
+| How are candidates generated and selected? | [Feedback](feedback.py) and [replay](replay.py) | 17 independent branches, recorded decisions and 27 offline selections for group B |
+| Do the stored models preserve split inference? | [Evaluation](evaluate.py) | Three checkpoints, whole versus split logits and lossless feature transport |
+
+Generation requires a strict cost improvement, accuracy above 89.04556% (rounded here) and macro recall of at least 82%. **Final selection requires accuracy ≥90% and macro recall ≥82%.** The two screens yield the same 236 eligible IDs on the archived data. See the [protocol](PROTOCOL.md#checking-the-thresholds) for exact bounds and the separate retrospective check.
+
 ## Reproduce the selection in one command
 
 Run from the repository root with Python 3.9 or later. This path uses only the standard library and the included aggregate validation results.
@@ -12,7 +22,7 @@ Run from the repository root with Python 3.9 or later. This path uses only the s
 python replay.py --verify
 ```
 
-The check reconstructs the budgets, accept/reject decisions and stopping conditions of **226 attempts** across **17 branches**. It then recomputes all **27 scenarios** from 243 candidate rows, checks each two-level result against exhaustive search and compares it with the archived winner and predicted time. Expected totals are 219 accepted attempts, 7 rollbacks and 27/27 matching scenarios.
+The check reconstructs the budgets, accept/reject decisions and stopping conditions of **226 attempts** across **17 branches**. It then recomputes all **27 scenarios** using 236 eligible configurations from 243 candidate rows, checks each two-level result against exhaustive search and compares it with the archived winner and predicted time. Expected totals are 219 accepted attempts, 7 rollbacks and 27/27 matching scenarios.
 
 To inspect one operating point, change the upload rate in bytes/s, the edge time multiplier or the application-frame statistic.
 
@@ -26,7 +36,7 @@ python replay.py --rate 731250 --gamma 5 --stat median
 | 137,500 B/s, γ = 5 | B_Block08_D13_R0_A13 | 758 B | 32.925351 ms | 90.6475% | 82.2428% |
 | 731,250 B/s, γ = 5 | B_Block01_D12_R0_A12 | 4,188 B | 16.872548 ms | 92.6139% | 85.0200% |
 
-Predictions use archived reference timings and ECF2 frame sizes. Device latency, energy and held-out test performance are outside this reproduction.
+Predictions use archived reference timings and ECF2 frame sizes. The 17 starting profiles belong to group B. The separate comparator measurements, device latency and energy are outside this replay. Fold 9 was used for selection and evaluation. No independent test performance is claimed.
 
 ## Run the models
 

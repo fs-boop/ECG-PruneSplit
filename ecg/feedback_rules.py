@@ -6,17 +6,32 @@ import math
 from dataclasses import dataclass
 from typing import Iterable
 
+# Candidate generation (H). The archived reference accuracy minus four
+# percentage points is a strict cutoff. Keep these names for existing callers.
 ACCURACY_MIN_FRACTION = 0.8904556354916068
 ACCURACY_MIN_PERCENT = 100.0 * ACCURACY_MIN_FRACTION
 MACRO_RECALL_MIN = 0.82
+
+# Final deployment selection (Q). Both inputs are fractions, both bounds inclusive.
+DEPLOYMENT_ACCURACY_MIN = 0.90
+DEPLOYMENT_MACRO_RECALL_MIN = 0.82
+
 GAIN_MIN = 0.005
 PATIENCE = 3
 MAX_ATTEMPTS = 16
 MAX_EPOCHS = 32
 
 
+def deployment_eligible(accuracy: float, macro_recall: float) -> bool:
+    """Check validation fractions for final selection, including the endpoints."""
+    return (
+        DEPLOYMENT_ACCURACY_MIN <= accuracy <= 1.0
+        and DEPLOYMENT_MACRO_RECALL_MIN <= macro_recall <= 1.0
+    )
+
+
 def feasible(accuracy_percent: float, macro_recall: float) -> tuple[bool, list[str]]:
-    """Return strict-accuracy AND inclusive-macro-recall feasibility."""
+    """Generation metrics only. The caller also checks the strict cost decrease."""
     if not (math.isfinite(accuracy_percent) and math.isfinite(macro_recall)):
         return False, ["nonfinite_metric"]
     failures: list[str] = []

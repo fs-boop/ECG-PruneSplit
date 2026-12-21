@@ -68,6 +68,8 @@ class DataTests(unittest.TestCase):
                 PTBData(root, "invalid")
             with self.assertRaises(ValueError):
                 PTBData(root, "train", limit=0)
+            # Release memory-mapped arrays before TemporaryDirectory unlinks them on Windows.
+            del dataset
 
     def test_statistics_reject_nonfinite_and_empty(self):
         with self.assertRaises(ValueError):
